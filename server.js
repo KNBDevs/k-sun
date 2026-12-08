@@ -38,8 +38,8 @@ const pool = mysql.createPool({
 const transporter = nodemailer.createTransport({
     service: 'gmail',
     auth: {
-        user: 'knb.dev.88@gmail.com',
-        pass: 'jfhkvyazigscgwfd' // Asegúrate de que esta sea la contraseña de aplicación correcta
+        user: process.env.EMAIL_USER,
+        pass: process.env.EMAIL_PASS // contraseña de aplicación, definida en .env (no se sube al repo)
     },
     tls: {
         rejectUnauthorized: false
@@ -73,8 +73,8 @@ app.post('/submit-mentes-maestras', async (req, res) => {
     const { name, email, message } = req.body;
 
     let mailOptions = {
-        from: 'knb.dev.88@gmail.com',
-        to: 'knb.dev.88@gmail.com',
+        from: process.env.EMAIL_USER,
+        to: process.env.EMAIL_USER,
         subject: `Nuevo mensaje de ${name}`,
         text: message
     };
@@ -112,7 +112,7 @@ app.post('/register',
             // Enviar email de verificación
             const verificationLink = `http://localhost:${port}/verify-email?token=${verificationToken}&email=${email}`;
             const mailOptions = {
-                from: 'knb.dev.88@gmail.com',
+                from: process.env.EMAIL_USER,
                 to: email,
                 subject: 'Verificación de cuenta',
                 text: `Hola ${name},\n\nPor favor, haz clic en el siguiente enlace para verificar tu cuenta: ${verificationLink}`
@@ -234,8 +234,8 @@ app.listen(port, () => {
 // Ruta de prueba para enviar un correo
 app.get('/send-test-email', async (req, res) => {
     let mailOptions = {
-        from: 'knb.dev.88@gmail.com',
-        to: 'knb.dev.88@gmail.com',
+        from: process.env.EMAIL_USER,
+        to: process.env.EMAIL_USER,
         subject: 'Correo de prueba',
         text: 'Este es un correo de prueba para verificar la configuración de nodemailer.'
     };
